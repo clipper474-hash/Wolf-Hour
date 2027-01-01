@@ -105,6 +105,7 @@ export default function RootLayout({
         {children}
         <BrandMark />
         <LiquidCursor />
+        <Analytics />
       </body>
     </html>
   );
