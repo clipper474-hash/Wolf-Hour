@@ -12,7 +12,7 @@ export function VolumeSlider({
   value,
   onChange,
   label,
-  accent = "rgba(255,255,255,0.92)",
+  accent = "rgba(255,255,255,0.55)",
 }: {
   value: number; // 0..1
   onChange: (v: number) => void;
@@ -67,22 +67,32 @@ export function VolumeSlider({
       onPointerUp={onUp}
       onPointerCancel={onUp}
       onKeyDown={onKey}
-      className="relative h-2 w-full cursor-pointer touch-none select-none rounded-full bg-white/12 outline-none ring-white/40 focus-visible:ring-2"
+      className={`relative h-2 w-full cursor-pointer touch-none select-none rounded-full outline-none ring-white/40 transition-colors focus-visible:ring-2 ${
+        dragging
+          ? "border border-white/20 bg-white/[0.08] backdrop-blur-md"
+          : "bg-white/12"
+      }`}
     >
       <div
         className="absolute inset-y-0 left-0 w-full origin-left rounded-full"
         style={{
-          background: accent,
+          background: dragging
+            ? "linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.18) 100%)"
+            : accent,
           transform: `scaleX(${value})`,
           transition: ease,
           willChange: "transform",
         }}
       />
       <div
-        className="absolute top-1/2 h-3.5 w-3.5 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+        className={`absolute top-1/2 h-3.5 w-3.5 rounded-full transition-[background-color,box-shadow] duration-150 ${
+          dragging
+            ? "border border-white/45 bg-white/30 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_4px_12px_rgba(0,0,0,0.35)]"
+            : "bg-white/85 shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+        }`}
         style={{
           left: `${pct}%`,
-          transform: `translate(-50%, -50%) scale(${dragging ? 1.15 : 1})`,
+          transform: `translate(-50%, -50%) scale(${dragging ? 1.3 : 1})`,
           transition: dragging ? "none" : "left 120ms cubic-bezier(0.22,1,0.36,1)",
           willChange: "left, transform",
         }}

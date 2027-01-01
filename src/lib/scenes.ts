@@ -11,11 +11,11 @@ export type Scene = {
 };
 
 export const SCENES: Scene[] = [
+  { id: "aurora", label: "Aurora", src: "aurora", poster: "/scenes/posters/meteor-dusk.jpg", tone: "dark" },
+  { id: "sakura", label: "Sakura", src: "sakura", poster: "/scenes/posters/neon-rain-stop.jpg", tone: "dark" },
   { id: "misty-torii", label: "Misty Torii", src: "/scenes/misty-torii.mp4", poster: "/scenes/posters/misty-torii.jpg", tone: "dark" },
-  { id: "lake-cabin", label: "Lake Cabin", src: "/scenes/lake-cabin.mp4", poster: "/scenes/posters/lake-cabin.jpg", tone: "light" },
   { id: "lofi-study", label: "Lofi Study", src: "/scenes/lofi-study.mp4", poster: "/scenes/posters/lofi-study.jpg", tone: "light" },
   { id: "golden-hour", label: "Golden Hour", src: "/scenes/golden-hour.mp4", poster: "/scenes/posters/golden-hour.jpg", tone: "dark" },
-  { id: "still-water", label: "Still Water", src: "/scenes/still-water.mp4", poster: "/scenes/posters/still-water.jpg", tone: "dark" },
   { id: "azure-horizon", label: "Azure Horizon", src: "/scenes/azure-horizon.mp4", poster: "/scenes/posters/azure-horizon.jpg", tone: "light" },
   // Anime-style lofi scenes (hand-picked, watermark-clean)
   { id: "summer-sea", label: "Summer Sea", src: "/scenes/summer-sea.mp4", poster: "/scenes/posters/summer-sea.jpg", tone: "light" },

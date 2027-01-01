@@ -41,7 +41,7 @@ export function SubjectTimers() {
   return (
     <div className="space-y-3">
       <div className="glass glass-strong flex items-center justify-between p-4" style={{ borderRadius: 20 }}>
-        <span className="text-[12px] font-medium uppercase tracking-widest text-white/50">
+        <span className="text-[12px] font-medium text-white/55">
           Total studied
         </span>
         <span className="tabular text-[22px] font-semibold text-white">

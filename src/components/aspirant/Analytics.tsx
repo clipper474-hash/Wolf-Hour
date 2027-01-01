@@ -82,7 +82,7 @@ export function Analytics() {
             {period === p.key && (
               <motion.span
                 layoutId="stat-period-pill"
-                className="absolute inset-0 rounded-full bg-white/15 ring-1 ring-white/20"
+                className="absolute inset-0 rounded-full bg-white/[0.08] ring-1 ring-white/10"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
@@ -105,7 +105,7 @@ export function Analytics() {
 
       {/* Study trend — trading-chart view */}
       <div className="glass glass-strong p-5" style={{ borderRadius: 22 }}>
-        <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-white/50">
+        <span className="flex items-center gap-2 text-[12px] font-medium text-white/55">
           <BarChart3 size={14} /> Study trend
         </span>
         {stats.ratio.length === 0 ? (
@@ -178,12 +178,11 @@ const HOUR_TIERS: { h: number; style: React.CSSProperties }[] = [
   { h: 4, style: { background: "rgba(96,165,250,0.55)" } },
   { h: 6, style: { background: "rgba(59,130,246,0.75)" } },
   { h: 8, style: { background: "rgba(29,78,216,0.95)" } },
-  { h: 10, style: { background: "linear-gradient(135deg,#f5c04a,#d99b1f)", boxShadow: "0 0 6px rgba(245,192,74,0.45)" } },
+  { h: 10, style: { background: "#d99b1f" } },
   {
     h: 12,
     style: {
-      background: "linear-gradient(135deg,#ffe9a3,#f6c14b 45%,#c98a12)",
-      boxShadow: "0 0 10px rgba(246,193,75,0.7), inset 0 0 4px rgba(255,240,190,0.8)",
+      background: "#f6c14b",
     },
   },
 ];

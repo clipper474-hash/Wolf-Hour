@@ -28,16 +28,16 @@ export function ClockStylePicker({
           <motion.div
             role="dialog"
             aria-label="Clock & font style"
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 360, damping: 30 }}
-            className="glass fixed bottom-24 left-1/2 z-40 w-[min(92vw,560px)] -translate-x-1/2 p-3"
-            style={{ borderRadius: 22, transformOrigin: "bottom center" }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="glass fixed bottom-20 left-1/2 z-40 w-[min(94vw,600px)] -translate-x-1/2 p-2.5"
+            style={{ borderRadius: 20 }}
           >
 
-            {/* style grid */}
-            <div className="grid grid-cols-3 gap-2">
+            {/* style row */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               {CLOCK_PRESETS.map((p) => {
                 const selected = p.id === presetId;
                 return (

@@ -56,7 +56,19 @@ export function VideoBackground() {
       ) : (
         layers.map((l) => (
           <FadeLayer key={l.key} instant={l.key === 0}>
-            <SceneLayer src={l.src} />
+            {l.src === "aurora" || l.src === "sakura" ? (
+              <div
+                className="h-full w-full bg-[#000000]"
+                style={{
+                  backgroundImage:
+                    l.src === "sakura"
+                      ? "radial-gradient(85% 55% at 50% 12%, rgba(244,114,182,0.22) 0%, rgba(139,92,246,0.14) 45%, transparent 78%), radial-gradient(60% 45% at 20% 85%, rgba(251,146,60,0.1) 0%, transparent 70%)"
+                      : "radial-gradient(85% 55% at 50% 15%, rgba(99,102,241,0.22) 0%, rgba(16,185,129,0.12) 40%, transparent 75%), radial-gradient(60% 45% at 80% 85%, rgba(56,189,248,0.12) 0%, transparent 70%)",
+                }}
+              />
+            ) : (
+              <SceneLayer src={l.src} />
+            )}
           </FadeLayer>
         ))
       )}

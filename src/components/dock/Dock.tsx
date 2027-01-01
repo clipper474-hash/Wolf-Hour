@@ -17,6 +17,8 @@ import {
   BarChart3,
   Maximize2,
   Minimize2,
+  Eye,
+  EyeOff,
   type LucideIcon,
 } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
@@ -79,19 +81,35 @@ function DockIcon({
       }}
       className={cn(
         // Compact on phones so all icons fit on-screen; full size from sm: up.
-        "relative grid h-9 w-9 shrink-0 place-items-center rounded-[12px] transition-colors sm:h-11 sm:w-11 sm:rounded-[14px]",
+        "group relative flex h-9 shrink-0 items-center justify-center rounded-full px-2.5 transition-colors sm:h-11 sm:px-3",
         active ? "text-white" : "text-white/70 hover:text-white"
       )}
     >
-      {/* Shared sliding indicator — animates its position between icons. */}
+      {/* Shared sliding indicator — Liquid Glass droplet. */}
       {active && (
         <motion.span
           layoutId="dock-active-pill"
-          className="dock-active absolute inset-0 rounded-[12px] sm:rounded-[14px]"
-          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 65%, rgba(255,255,255,0.10) 100%)",
+            boxShadow:
+              "inset 0 0 12px rgba(255,255,255,0.18), 0 4px 16px rgba(0,0,0,0.18)",
+          }}
+          transition={{ type: "spring", stiffness: 200, damping: 26, mass: 0.9 }}
         />
       )}
-      <Icon strokeWidth={1.75} className="relative z-10 size-[17px] sm:size-5" />
+      <Icon strokeWidth={1.75} className="relative z-10 size-[17px] shrink-0 sm:size-5" />
+      <span
+        className={cn(
+          "relative z-10 hidden overflow-hidden whitespace-nowrap text-[12px] font-medium transition-[max-width,opacity,margin] duration-200 ease-out sm:inline-block",
+          active
+            ? "ml-2 max-w-[110px] opacity-100"
+            : "ml-0 max-w-0 opacity-0 group-hover:ml-2 group-hover:max-w-[110px] group-hover:opacity-100"
+        )}
+      >
+        {label}
+      </span>
     </motion.button>
   );
 }
@@ -103,6 +121,8 @@ export function Dock() {
   const setClockPickerOpen = useUIStore((s) => s.setClockPickerOpen);
   const aspirantPanel = useUIStore((s) => s.aspirantPanel);
   const setAspirantPanel = useUIStore((s) => s.setAspirantPanel);
+  const zenMode = useUIStore((s) => s.zenMode);
+  const toggleZenMode = useUIStore((s) => s.toggleZenMode);
   const [scenesOpen, setScenesOpen] = useState(false);
   const [soundsOpen, setSoundsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -198,10 +218,10 @@ export function Dock() {
           // ponytail: glass lives on this non-scrolling shell so the blur +
           // border span the full pill; the inner div scrolls (its abs-pos
           // ::before would otherwise scroll away with the content).
-          className="glass overflow-hidden"
+          className="glass overflow-visible"
           style={{ borderRadius: 9999, boxShadow: "var(--shadow-dock)" }}
         >
-          <div className="flex items-center gap-0.5 overflow-x-auto px-1.5 py-1.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-1 sm:px-2 sm:py-2 [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-0.5 overflow-x-auto px-1.5 py-1.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-1 sm:overflow-visible sm:px-2 sm:py-2 [&::-webkit-scrollbar]:hidden">
           {aspirant ? (
             // Aspirant Mode gets its own dock — every feature its own icon.
             <>
@@ -362,6 +382,15 @@ export function Dock() {
                 icon={isFs ? Minimize2 : Maximize2}
                 label={isFs ? "Exit fullscreen" : "Fullscreen"}
                 onClick={toggleFs}
+              />
+              <DockIcon
+                icon={zenMode ? Eye : EyeOff}
+                label={zenMode ? "Exit deep study (Z)" : "Deep study (Z)"}
+                active={zenMode}
+                onClick={() => {
+                  closePopovers();
+                  toggleZenMode();
+                }}
               />
             </>
           )}

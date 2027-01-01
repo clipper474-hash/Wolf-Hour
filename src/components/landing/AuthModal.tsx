@@ -176,7 +176,7 @@ export function AuthModal({
 
             {mode === "await-confirm" && (
               <p className="mt-4 flex items-center gap-2 text-[13px] text-white/60">
-                <span className="size-2 shrink-0 animate-pulse rounded-full bg-emerald-400/80" aria-hidden />
+                <span className="size-2 shrink-0 rounded-full bg-emerald-400/80" aria-hidden />
                 Waiting for you to confirm…
               </p>
             )}
@@ -221,7 +221,7 @@ export function AuthModal({
                 {err && <p className="text-[12px] text-white/70">{err}</p>}
                 <button
                   type="submit" disabled={busy || !passOk}
-                  className="w-full rounded-xl bg-gradient-to-b from-[#22d3ee] to-[#2563eb] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(56,189,248,0.4)] transition-opacity disabled:opacity-60"
+                  className="w-full rounded-xl bg-white px-4 py-2.5 text-[14px] font-medium text-[#0b0e14] transition-[background-color,transform,opacity] hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
                 >
                   {busy
                     ? "…"

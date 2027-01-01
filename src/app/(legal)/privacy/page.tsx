@@ -49,10 +49,11 @@ export default function PrivacyPage() {
 
       <h2>Where your data lives</h2>
       <p>
-        Settings are kept in your browser&rsquo;s local storage. The synced
-        copy is stored in a Supabase database in a row that is locked to your
-        account — database access rules prevent any other account (or
-        anonymous visitor) from reading or writing it.
+        Settings are kept in your browser&rsquo;s local storage, and static
+        app assets are cached locally via a Service Worker so Wolfhour works
+        offline. The synced copy is stored in a Supabase database in a row
+        that is locked to your account — database access rules prevent any
+        other account (or anonymous visitor) from reading or writing it.
       </p>
 
       <h2>Cookies</h2>

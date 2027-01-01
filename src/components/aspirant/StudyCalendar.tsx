@@ -99,7 +99,7 @@ export function StudyCalendar() {
                 "relative grid aspect-square place-items-center rounded-full text-[13px] transition-colors",
                 !c.inMonth && "opacity-30",
                 isStudied
-                  ? "bg-white text-black font-semibold shadow-[0_2px_10px_rgba(255,255,255,0.25)]"
+                  ? "bg-white text-[#0b0e14] font-medium"
                   : "text-white/80 hover:bg-white/10",
                 isToday && !isStudied && "ring-1 ring-white/60"
               )}

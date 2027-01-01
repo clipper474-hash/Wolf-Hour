@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import NumberFlow from "@number-flow/react";
 import { motion } from "motion/react";
 import { CalendarClock, Pencil, Check } from "lucide-react";
@@ -41,8 +41,11 @@ export function ExamCountdown() {
 
   const [editing, setEditing] = useState(false);
   // Avoid SSR/first-paint hydration drift for the ticking numbers.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const configured = !!examDate && !editing;
   const live = configured && mounted && daysUntil(examDate!) >= 0;
@@ -78,7 +81,7 @@ export function ExamCountdown() {
         )}
 
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-white/50">
+          <span className="flex items-center gap-2 text-[12px] font-medium text-white/55">
             <CalendarClock size={14} /> Next exam
           </span>
           <button
@@ -131,7 +134,7 @@ export function ExamCountdown() {
         {/* progress hairline: subtle warmth as it nears */}
         <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-amber-300/60 to-white/80"
+            className="h-full rounded-full bg-amber-300/80"
             initial={{ width: 0 }}
             animate={{ width: past ? "100%" : `${Math.max(6, 100 - Math.min(days, 100))}%` }}
             transition={{ ...spring, delay: 0.15 }}

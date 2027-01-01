@@ -133,7 +133,7 @@ export function SoundsMixer({
             <div className="max-h-[46vh] space-y-3 overflow-y-auto pr-1">
               {SOUND_CATEGORIES.map((cat) => (
                 <section key={cat}>
-                  <h3 className="mb-1.5 px-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/40">
+                  <h3 className="mb-1.5 px-0.5 text-[11px] font-medium text-white/45">
                     {cat}
                   </h3>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

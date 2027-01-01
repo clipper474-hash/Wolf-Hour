@@ -31,25 +31,11 @@ export type ClockPreset = {
 };
 
 export const CLOCK_PRESETS: ClockPreset[] = [
-  // — the essentials —
-  { id: "standard", label: "Standard", mode: "rolling", font: "var(--font-hanken)", weight: 600, tracking: "-0.03em" },
-  { id: "flip", label: "Flip", mode: "flip", font: "var(--font-hanken)", weight: 700, tracking: "-0.02em" },
-  { id: "minimal", label: "Minimal", mode: "plain", font: "var(--font-onest)", weight: 300, tracking: "-0.02em" },
-  { id: "serif", label: "Serif", mode: "plain", font: "var(--font-lora)", weight: 500, tracking: "-0.02em" },
-  { id: "script", label: "Script", mode: "plain", font: "var(--font-caveat)", weight: 700, tracking: "0em" },
-  { id: "space", label: "Space", mode: "rolling", font: "var(--font-space)", weight: 600, tracking: "-0.03em" },
-  { id: "outline", label: "Outline", mode: "plain", font: "var(--font-hanken)", weight: 700, tracking: "-0.02em", outline: true },
-
-  // — popular / premium skins —
-  { id: "aurora", label: "Aurora", mode: "plain", font: "var(--font-space)", weight: 600, tracking: "-0.02em", gradient: "linear-gradient(100deg,#a5f3fc,#a78bfa,#f0abfc,#a5f3fc)", shimmer: true },
-  { id: "sunset", label: "Sunset", mode: "plain", font: "var(--font-hanken)", weight: 700, tracking: "-0.03em", gradient: "linear-gradient(180deg,#fed7aa,#fca5a5 55%,#f9a8d4)" },
-  { id: "chrome", label: "Chrome", mode: "plain", font: "var(--font-archivo)", weight: 800, tracking: "-0.02em", gradient: "linear-gradient(180deg,#ffffff,#e2e8f0 42%,#94a3b8 56%,#f1f5f9)" },
-
-  // — swap-mode faces (per-digit change animation, skins in globals.css) —
-  { id: "led", label: "LED Matrix", mode: "swap", font: "var(--font-doto)", weight: 700, tracking: "0em", variant: "led", color: "#7dffa9", glow: "rgba(60,255,140,0.6)" },
-  { id: "lcd", label: "LCD", mode: "swap", font: "var(--font-lcd)", weight: 400, tracking: "0em", variant: "lcd", color: "#9be5ff", glow: "rgba(90,200,255,0.55)" },
-  { id: "glitch", label: "Glitch", mode: "swap", font: "var(--font-orbitron)", weight: 600, tracking: "0em", variant: "glitch", color: "#e6f6ff", glow: "rgba(120,220,255,0.35)" },
-  { id: "ember", label: "Ember", mode: "swap", font: "var(--font-hanken)", weight: 700, tracking: "-0.01em", variant: "ember", gradient: "linear-gradient(180deg,#fff7e0,#ffc26e 45%,#ff7a3c 80%,#e8481f)" },
+  { id: "standard", label: "Dot-Matrix", mode: "rolling", font: "var(--font-doto)", weight: 700, tracking: "-0.02em" },
+  { id: "flip", label: "Split-Flap", mode: "flip", font: "var(--font-hanken)", weight: 600, tracking: "-0.02em" },
+  { id: "serif", label: "Editorial", mode: "plain", font: "var(--font-lora)", weight: 500, tracking: "-0.02em" },
+  { id: "led", label: "LED Matrix", mode: "swap", font: "var(--font-doto)", weight: 600, tracking: "0em", variant: "led", color: "#86efac" },
+  { id: "outline", label: "Ghost", mode: "plain", font: "var(--font-hanken)", weight: 600, tracking: "-0.02em", outline: true },
 ];
 
 export const DEFAULT_PRESET = CLOCK_PRESETS[0];

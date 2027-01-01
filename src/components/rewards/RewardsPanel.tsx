@@ -113,10 +113,10 @@ export function RewardsPanel({ open, onClose }: { open: boolean; onClose: () => 
             </div>
 
             {/* Streak */}
-            <div className="mb-3 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-500/15 to-transparent px-4 py-3 ring-1 ring-amber-400/20">
+            <div className="mb-3 flex items-center gap-3 rounded-2xl bg-amber-500/10 px-4 py-3 ring-1 ring-amber-400/20">
               <Flame size={26} className={streak > 0 ? "text-amber-400" : "text-white/30"} />
               <div>
-                <p className="tabular text-[22px] font-bold leading-none text-white">
+                <p className="tabular text-[22px] font-semibold leading-none text-white">
                   {streak} <span className="text-[14px] font-medium text-white/60">day{streak === 1 ? "" : "s"}</span>
                 </p>
                 <p className="text-[11px] text-white/50">

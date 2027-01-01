@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 function greetingFor(hour: number): string {
   if (hour < 5) return "Rest well";
@@ -10,12 +10,14 @@ function greetingFor(hour: number): string {
   return "Wind down";
 }
 
-export function Greeting({ name = "there" }: { name?: string }) {
-  const [greeting, setGreeting] = useState<string | null>(null);
+const emptySub = () => () => {};
 
-  useEffect(() => {
-    setGreeting(greetingFor(new Date().getHours()));
-  }, []);
+export function Greeting({ name = "there" }: { name?: string }) {
+  const greeting = useSyncExternalStore(
+    emptySub,
+    () => greetingFor(new Date().getHours()),
+    () => null
+  );
 
   return (
     <p

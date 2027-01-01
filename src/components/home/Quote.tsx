@@ -19,11 +19,12 @@ export function Quote() {
 
   return (
     <p
-      className="font-body"
+      className="font-serif italic"
       style={{
-        fontSize: "clamp(1rem, 2vw, 1.375rem)",
+        fontFamily: "var(--font-lora), serif",
+        fontSize: "clamp(1.05rem, 2vw, 1.4rem)",
         color: "var(--text-muted)",
-        letterSpacing: "-0.02em",
+        letterSpacing: "-0.01em",
       }}
     >
       {`“${HOME_QUOTES[quoteIdx % HOME_QUOTES.length]}”`}

@@ -167,7 +167,7 @@ html[data-theme="light"] .lp-hero h1 { color: #17242e; text-shadow: none; }
   position: relative; border-radius: 24px; border: 1px solid var(--line); overflow: hidden;
   aspect-ratio: 16 / 10.5;
   background: linear-gradient(160deg, #12303a, #0a1420 55%, #131029);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 80px rgba(45, 212, 191, 0.12);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="light"] .lp-device { box-shadow: 0 40px 90px rgba(28, 26, 23, 0.25); }
 .lp-device-scene {
@@ -182,7 +182,7 @@ html[data-theme="light"] .lp-device { box-shadow: 0 40px 90px rgba(28, 26, 23, 0
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 6px; color: #eef1f7;
 }
-.lp-device-clk .t { font-size: clamp(40px, 6vw, 64px); font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
+.lp-device-clk .t { font-size: clamp(40px, 6vw, 64px); font-weight: 500; font-variant-numeric: tabular-nums; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
 .lp-device-clk .g { font-size: 13px; color: rgba(255, 255, 255, 0.65); }
 .lp-device-dock {
   position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);

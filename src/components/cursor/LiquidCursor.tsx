@@ -40,20 +40,51 @@ export function LiquidCursor() {
     let tx = x;
     let ty = y;
     let raf = 0;
-    let hovering = false;
+    let mode: "default" | "pointer" | "text" | "slider" = "default";
 
-    const isInteractive = (el: Element | null) =>
-      !!el?.closest('button, a, [role="button"], input, [role="slider"], select, textarea');
+    const getMode = (el: Element | null): "default" | "pointer" | "text" | "slider" => {
+      if (!el) return "default";
+      if (el.closest('input:not([type="checkbox"]):not([type="radio"]), textarea')) return "text";
+      if (el.closest('[role="slider"]')) return "slider";
+      if (el.closest('button, a, [role="button"], select')) return "pointer";
+      return "default";
+    };
 
     const move = (e: PointerEvent) => {
       tx = e.clientX;
       ty = e.clientY;
-      const over = isInteractive(e.target as Element);
-      if (over !== hovering) {
-        hovering = over;
-        lens.style.setProperty("--lens-size", over ? "56px" : "34px");
-        lens.style.setProperty("--lens-blur", over ? "3px" : "5px");
-        inner.style.opacity = over ? "0" : "1";
+      const next = getMode(e.target as Element);
+      if (next !== mode) {
+        mode = next;
+        if (next === "text") {
+          lens.style.setProperty("--lens-size", "26px");
+          lens.style.width = "4px";
+          lens.style.height = "26px";
+          lens.style.borderRadius = "4px";
+          lens.style.setProperty("--lens-blur", "2px");
+          inner.style.opacity = "0";
+        } else if (next === "slider") {
+          lens.style.setProperty("--lens-size", "44px");
+          lens.style.width = "44px";
+          lens.style.height = "22px";
+          lens.style.borderRadius = "999px";
+          lens.style.setProperty("--lens-blur", "3px");
+          inner.style.opacity = "0";
+        } else if (next === "pointer") {
+          lens.style.setProperty("--lens-size", "52px");
+          lens.style.width = "52px";
+          lens.style.height = "52px";
+          lens.style.borderRadius = "999px";
+          lens.style.setProperty("--lens-blur", "3px");
+          inner.style.opacity = "0";
+        } else {
+          lens.style.setProperty("--lens-size", "32px");
+          lens.style.width = "32px";
+          lens.style.height = "32px";
+          lens.style.borderRadius = "999px";
+          lens.style.setProperty("--lens-blur", "5px");
+          inner.style.opacity = "1";
+        }
       }
     };
     const down = () => lens.style.setProperty("--lens-scale", "0.82");

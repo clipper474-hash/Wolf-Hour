@@ -24,7 +24,7 @@ export function FullscreenTimer() {
   const designId = useAspirantStore((s) => s.timerDesign);
   const setDesign = useAspirantStore((s) => s.setTimerDesign);
 
-  const [, tick] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
   const [pickerOpen, setPickerOpen] = useState(false);
 
   const visible = open && !!running;
@@ -32,12 +32,22 @@ export function FullscreenTimer() {
   // 1 Hz tick while visible.
   useEffect(() => {
     if (!visible) return;
-    const t = window.setInterval(() => tick((n) => n + 1), 250);
+    const t = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(t);
   }, [visible]);
 
+  // Esc minimizes the fullscreen timer without stopping the session.
+  useEffect(() => {
+    if (!visible) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [visible, setOpen]);
+
   const subject = subjects.find((s) => s.id === running?.subjectId);
-  const elapsed = running ? Math.floor((Date.now() - running.startedAt) / 1000) : 0;
+  const elapsed = running ? Math.max(0, Math.floor((now - running.startedAt) / 1000)) : 0;
   const design = timerDesignById(designId);
 
   const stop = () => {

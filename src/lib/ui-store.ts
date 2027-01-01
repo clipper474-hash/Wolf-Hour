@@ -12,6 +12,9 @@ type UIState = {
   setAspirantPanel: (p: AspirantPanel) => void;
   timerFullscreen: boolean;
   setTimerFullscreen: (v: boolean) => void;
+  zenMode: boolean;
+  setZenMode: (v: boolean) => void;
+  toggleZenMode: () => void;
 };
 
 /** Current app mode + transient UI flags (not persisted). */
@@ -24,4 +27,7 @@ export const useUIStore = create<UIState>((set) => ({
   setAspirantPanel: (aspirantPanel) => set({ aspirantPanel }),
   timerFullscreen: false,
   setTimerFullscreen: (timerFullscreen) => set({ timerFullscreen }),
+  zenMode: false,
+  setZenMode: (zenMode) => set({ zenMode }),
+  toggleZenMode: () => set((s) => ({ zenMode: !s.zenMode })),
 }));
