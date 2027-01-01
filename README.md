@@ -24,7 +24,10 @@ Study tracking for people with an exam date. Per-subject stopwatches, daily/week
 ![Aspirant Mode analytics — per-subject breakdown with a daily trend chart](public/showcase/aspirant-mode-analytics.jpg)
 
 ### Works offline
-Installable as a PWA. A library with bad Wi-Fi doesn't cost you a session; your stats sync across devices when you're back online.
+Installable as a PWA with a Service Worker (`public/sw.js`) caching the app shell, scenes, and sounds. A library with bad Wi-Fi doesn't cost you a session; your stats sync across devices when you're back online.
+
+### Liquid Glass UI & Themes
+Includes a Liquid Glass dock with hover-reveal labels, 5 curated clock faces (including **Dot-Matrix** `Doto`), **Deep Study** distraction-free mode, and built-in **Aurora** & **Sakura** scenes alongside live video backdrops.
 
 ## Tech stack
 
